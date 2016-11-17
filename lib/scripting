@@ -110,7 +110,9 @@ alias sourceif=...sourceif # Backwards compatibility.
     # XXX This FIFO filename technique does not work on OSX
     #source <(find $d/* -prune \! -type d \! -name '.*.sw?' -exec cat {} +)
     # Use this hack for now:
-    find $d/* -prune \! -type d \! -name '.*.sw?' -exec cat {} + > /tmp/$$
+    (find $d/* -prune \! -type d \! -name '.*.sw?' -exec cat {} + > /tmp/$$) 2>/dev/null
+    [ $? -eq 0 ] || return
+    #find $d -type f -prune \! -type d \! -name '.*.sw?' -exec cat {} + > /tmp/$$
     source /tmp/$$
     rm /tmp/$$
 
